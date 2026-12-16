@@ -1,0 +1,38 @@
+[
+  [
+    "aeropulse",
+    "AeroPulse",
+    "I built a 3D engine viewer alongside a model that estimates how much life a turbofan has left. The GRU averaged 15.29 cycles of test RMSE on NASA’s FD001 dataset.",
+    "PyTorch · React Three Fiber"
+  ],
+  [
+    "aresatlas",
+    "AresAtlas",
+    "I compared A* and Dijkstra routes on simulated Mars terrain, adding a travel cost for ground the model struggled to identify.",
+    "PyTorch · FastAPI"
+  ],
+  [
+    "ResQGrid",
+    "ResQGrid",
+    "I simulated disasters in Mumbai to see how teams and supplies could be dispatched across the city.",
+    "React · PostgreSQL · AWS"
+  ],
+  [
+    "rhythmscope",
+    "RhythmScope",
+    "I evaluated an ECG classifier on 47,550 beats from 21 patients it hadn’t seen in training, then tested it under 15 noise scenarios.",
+    "Next.js · PyTorch"
+  ],
+  [
+    "pulsedesk-ai",
+    "PulseDesk AI",
+    "I connected a project workspace to GitHub through MCP so you can trace an answer back to the evidence behind it.",
+    "LangGraph · FastAPI · React"
+  ],
+  [
+    "dns-resolution-tracer",
+    "DNS Resolution Tracer",
+    "See which servers answer a DNS lookup and how long each hop takes.",
+    "Python · FastAPI · React"
+  ]
+]

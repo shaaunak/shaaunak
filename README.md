@@ -89,7 +89,7 @@ See which servers answer a DNS lookup and how long each hop takes.
 
 ## GitHub analytics
 
-![20 public, active, non-fork repositories. 88 contributions across 20 days. Longest streak of 3 days.](assets/stats.svg)
+![21 public, active, non-fork repositories. 90 contributions across 21 days. Longest streak of 3 days.](assets/stats.svg)
 
 Activity from **2025-12-14** to **2026-12-16**. The language bar counts [repositories by primary language](data/repositories.json), excluding forks, archived repos and unclassified projects.
 

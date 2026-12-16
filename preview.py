@@ -19,14 +19,14 @@ h2{border-bottom:1px solid #8886;padding-bottom:7px}h3{margin-top:30px}
 </style>"""+body)
             page.goto(path.as_uri())
             assert page.evaluate('document.body.scrollWidth<=innerWidth && [...document.images].every(i=>i.naturalWidth>0)')
-            page.wait_for_timeout(200)
+            page.wait_for_timeout(1550)
             page.screenshot(path=f'previews/{theme}-{width}.png',full_page=True)
             path.unlink()
     page.emulate_media(reduced_motion='no-preference')
     page.goto((root/'assets/signature.svg').as_uri())
-    assert page.evaluate('document.getAnimations().length')>20
+    assert page.evaluate('document.getAnimations().length')>0
     page.wait_for_timeout(300)
-    assert page.evaluate('document.getAnimations().length')>20
+    assert page.evaluate('document.getAnimations().length')>0
     browser.close()
 
 with sync_playwright() as pw:

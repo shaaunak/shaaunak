@@ -1,0 +1,4 @@
+[
+  ["bitfrost-roleprint", "ROLEPRINT", "I built a gateway that checks agent actions against the permissions of each task.", "Next.js · FastAPI · HMAC-SHA256"],
+  ["aumverity-wealth-analytics", "AUMVERITY", "I reconciled changes in assets under management with a line-item audit trail.", "Python · FastAPI · PostgreSQL"]
+]

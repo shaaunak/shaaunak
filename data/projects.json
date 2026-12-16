@@ -1,38 +1,9 @@
 [
-  [
-    "aeropulse",
-    "AeroPulse",
-    "I built a 3D engine viewer alongside a model that estimates how much life a turbofan has left. The GRU averaged 15.29 cycles of test RMSE on NASA’s FD001 dataset.",
-    "PyTorch · React Three Fiber"
-  ],
-  [
-    "aresatlas",
-    "AresAtlas",
-    "I compared A* and Dijkstra routes on simulated Mars terrain, adding a travel cost for ground the model struggled to identify.",
-    "PyTorch · FastAPI"
-  ],
-  [
-    "ResQGrid",
-    "ResQGrid",
-    "I simulated disasters in Mumbai to see how teams and supplies could be dispatched across the city.",
-    "React · PostgreSQL · AWS"
-  ],
-  [
-    "rhythmscope",
-    "RhythmScope",
-    "I evaluated an ECG classifier on 47,550 beats from 21 patients it hadn’t seen in training, then tested it under 15 noise scenarios.",
-    "Next.js · PyTorch"
-  ],
-  [
-    "pulsedesk-ai",
-    "PulseDesk AI",
-    "I connected a project workspace to GitHub through MCP so you can trace an answer back to the evidence behind it.",
-    "LangGraph · FastAPI · React"
-  ],
-  [
-    "dns-resolution-tracer",
-    "DNS Resolution Tracer",
-    "See which servers answer a DNS lookup and how long each hop takes.",
-    "Python · FastAPI · React"
-  ]
+  ["aeropulse", "AeroPulse", "I measured a 15.29-cycle mean test RMSE for the GRU across five seeds on 100 NASA C-MAPSS FD001 test engines.", "PyTorch · FastAPI · React Three Fiber"],
+  ["aresatlas", "AresAtlas", "I measured how terrain classification errors changed A* and Dijkstra route costs on 262 held-out NASA AI4Mars images.", "PyTorch · FastAPI"],
+  ["rhythmscope", "RhythmScope", "I achieved 93.41% accuracy and 0.627 macro-F1 on 47,550 ECG beats from 21 unseen patients.", "PyTorch · FastAPI · Next.js"],
+  ["agentbreak", "AgentBreak", "I evaluated multi-turn agent reliability, assessed mitigations and verified defenses using Wilson 95% confidence intervals.", "Python · FastAPI · React"],
+  ["ResQGrid", "ResQGrid", "I built operator-approved dispatch with atomic inventory allocation and asynchronous processing via SQS on Terraform-managed AWS, backed by 27 automated tests.", "React · FastAPI · PostgreSQL · AWS"],
+  ["pulsedesk-ai", "PulseDesk AI", "I generated source-grounded answers using seven-stage LangGraph orchestration and GitHub MCP integration, then checked them with automated evaluation cases.", "LangGraph · FastAPI · React · PostgreSQL"],
+  ["dns-resolution-tracer", "DNS Resolution Tracer", "I measured per-hop timing for iterative DNS queries starting with root hints and following referrals through TLD servers to authoritative servers.", "Python · FastAPI · React"]
 ]

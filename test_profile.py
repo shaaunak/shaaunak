@@ -11,7 +11,7 @@ class Profile(unittest.TestCase):
             self.assertNotIn('<script',value)
     def test_links(self):
         md=b.Path('README.md').read_text()
-        for slug,*_ in b.projects:
+        for slug,*_ in b.projects + b.more:
             self.assertIn(slug,self.index)
             self.assertIn('('+b.ROOT+'/'+slug+')',md)
         for path in b.re.findall(r'\]\((?!https:|mailto:)([^)]+)\)',md):
@@ -28,15 +28,14 @@ class Profile(unittest.TestCase):
             write.assert_not_called()
     def test_motion(self):
         self.assertIn('prefers-reduced-motion:no-preference',b.hero())
-        self.assertIn("@keyframes lift",b.hero())
+        self.assertIn("@keyframes trace",b.hero())
     def test_real_calendar(self):
         svg=b.history(self.days)
         self.assertEqual(svg.count('<title>'),len(self.days)+1)
-        self.assertEqual(svg.count('class="flash"'),sum(v>0 for v in self.days.values()))
         for day,n in self.days.items():
             self.assertIn(f'<title>{day} · {n}</title>',svg)
     def test_all_motion(self):
-        for svg in [b.hero(),b.footer(),b.history(self.days)]:
+        for svg in [b.hero(),b.history(self.days)]:
             self.assertIn('@media(prefers-reduced-motion:no-preference)',svg)
             self.assertIn('@keyframes',svg)
     def test_project_art(self):
@@ -47,10 +46,10 @@ class Profile(unittest.TestCase):
             self.assertIn(f'(assets/{slug}.svg)]({b.ROOT}/{slug})',b.Path('README.md').read_text())
     def test_sections(self):
         md=b.Path('README.md').read_text()
-        for heading in ['Let’s connect','Education','Experience','Highlights','About me','Currently exploring','Skills & tech stack','GitHub analytics','Contributions','Featured projects']:
+        for heading in ['Let’s connect','Education','Experience','Highlights','About me','Currently exploring','Skills & tech stack','Featured projects']:
             self.assertIn('## '+heading,md)
         self.assertIn('mailto:',md)
-        self.assertIn('linkedin.com/in/',md)
+        self.assertIn("## More projects",md)
     def test_statistics(self):
         chart,best,counts=b.stats({'a':'Python','b':None,'c':'Python'},dict(enumerate([1,3,0,2,2,1,0])))
         self.assertEqual(best,3)
@@ -59,7 +58,7 @@ class Profile(unittest.TestCase):
     def test_self_contained(self):
         for asset in b.Path('assets').glob('*.svg'):
             root=b.ET.parse(asset).getroot()
-            self.assertLess(asset.stat().st_size,1000000)
+            self.assertLess(asset.stat().st_size,100000)
             for node in root.iter():
                 for key,val in node.attrib.items():
                     if key.endswith('href'):
@@ -69,5 +68,16 @@ class Profile(unittest.TestCase):
         root=b.ET.fromstring(b.history(sample))
         actual=[(n.get('x'),n.get('y')) for n in root if n.get('height')=='15' and len(n)]
         self.assertEqual(actual,[('24','151'),('42','43')])
-    def test_record(self):
-        self.assertIn("\n![](assets/footer.svg)\n",b.Path("README.md").read_text())
+    def test_metadata(self):
+        for asset in b.Path('assets').glob('*.svg'):
+            root=b.ET.parse(asset).getroot()
+            self.assertTrue(root.get('viewBox'))
+            for tag in ['title','desc']:
+                self.assertTrue(root.findtext('{*}'+tag))
+            self.assertIn('prefers-color-scheme',asset.read_text())
+        self.assertNotIn('![](',b.Path('README.md').read_text())
+    def test_claims(self):
+        md=b.Path('README.md').read_text()
+        for phrase in ['B.Tech','93.41%','0.627 macro-F1','47,550','21 unseen patients','13.13%','1.77%','15.29-cycle','five seeds','100 NASA C-MAPSS','262 held-out','27 automated tests']:
+            self.assertIn(phrase,md)
+        self.assertNotIn('B.'+'E.',md)

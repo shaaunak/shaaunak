@@ -28,7 +28,7 @@ class Profile(unittest.TestCase):
             write.assert_not_called()
     def test_motion(self):
         self.assertIn('prefers-reduced-motion:no-preference',b.hero())
-        self.assertIn("@keyframes trace",b.hero())
+        self.assertIn("@keyframes ride",b.hero())
     def test_real_calendar(self):
         svg=b.history(self.days)
         self.assertEqual(svg.count('<title>'),len(self.days)+1)
@@ -58,7 +58,7 @@ class Profile(unittest.TestCase):
     def test_self_contained(self):
         for asset in b.Path('assets').glob('*.svg'):
             root=b.ET.parse(asset).getroot()
-            self.assertLess(asset.stat().st_size,100000)
+            self.assertLess(asset.stat().st_size,1000000)
             for node in root.iter():
                 for key,val in node.attrib.items():
                     if key.endswith('href'):
@@ -81,3 +81,11 @@ class Profile(unittest.TestCase):
         for phrase in ['B.Tech','93.41%','0.627 macro-F1','47,550','21 unseen patients','13.13%','1.77%','15.29-cycle','five seeds','100 NASA C-MAPSS','262 held-out','27 automated tests']:
             self.assertIn(phrase,md)
         self.assertNotIn('B.'+'E.',md)
+    def test_full_motion(self):
+        expected={'signature':['skywind','ride','flap','dawn','ripple'],'agentbreak':['trial'],'aeropulse':['jet'],'aresatlas':['orbit'],'ResQGrid':['dispatch'],'rhythmscope':['beats'],'pulsedesk-ai':['search'],'dns-resolution-tracer':['query'],'footer':['vinyl','mix']}
+        if b.json.loads(b.Path('data/settings.json').read_text())['show_analytics']:
+            expected['history']=['rail']
+        for slug,loops in expected.items():
+            source=b.Path(f'assets/{slug}.svg').read_text()
+            for name in loops:
+                self.assertRegex(source,rf'animation:{name} [^;}}]*infinite',slug)

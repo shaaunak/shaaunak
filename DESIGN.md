@@ -1,6 +1,8 @@
 # Profile design
 
-The header uses a mountain contour. Each project has a distinct line study. The drawings illustrate the subject and contain no experimental results. The lines draw once, and a reduced-motion preference leaves the final frame visible. Both themes use neutral surfaces and one warm accent.
+The moving alpine skyline, train, aurora, seven project scenes and spinning record are self-contained SVG images. The record is silent. The scenes have opaque backgrounds and work against both GitHub themes. Motion runs when the browser reports no reduced-motion preference. Each still frame is complete. The train follows the contribution calendar. The drawings are illustrative, not experimental results.
+
+The largest file is the layered alpine header. To preserve the full artwork, each SVG has a 1 MB budget. The generator embeds WebP layers from data/art and Space Grotesk lettering outlines from data/letters.json. The daily build requires only standard Python. To regenerate the layers, install requirements-art.txt and run python landscape.py. To regenerate the lettering, run python lettering.py with a local Space Grotesk Bold TTF path. Rebuild and test after changes.
 
 ## Editing
 
@@ -13,7 +15,7 @@ Edit the prose in build.py, the project records in data/projects.json and data/m
 
 Set "show_analytics" to false in data/settings.json and rebuild to hide both activity sections. Restore true and rebuild to show them. The cached public data stays in the repository either way. GitHub controls its own calendar separately.
 
-The repository count excludes forks and archives. Language totals count classified repositories by primary language, showing up to five languages. The streak is the longest run of consecutive active dates in the public calendar window. Each column starts on Sunday. The accent shades represent 1–2, 3–4, 5–7 and 8 or more contributions. Neutral squares indicate zero.
+The repository count excludes forks and archives. Language totals count classified repositories by primary language, showing up to five languages. The streak is the longest run of consecutive active dates in the public calendar window. Each column starts on Sunday. The colors represent 1–2, 3–4, 5–7 and 8 or more contributions. Neutral squares indicate zero.
 
 ## Refresh and preview
 

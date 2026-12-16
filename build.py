@@ -44,12 +44,12 @@ def discover(fetch=get):
             raise ValueError(slug)
     return dict(sorted(index.items()))
 
-from art import hero, project, history, stats
+from art import hero, project, history, stats, footer
 
 def render(index,days):
-    files = {'assets/signature.svg': hero()}
+    files = {'assets/signature.svg': hero(), 'assets/footer.svg': footer()}
     md = [
-        '![Shaaunak Pitale, mountain ridgeline](assets/signature.svg)',
+        '![Shaaunak Pitale · ML engineering and full stack · Alpine railway at dusk](assets/signature.svg)',
         "**Computer Engineering, Fr. CRCE '28, Mumbai, ML + full-stack**",
         '[GitHub](' + ROOT + ') · [Repositories](' + ROOT + '?tab=repositories) · [Email](mailto:shaaunakpitale@gmail.com)',
         '## About me',
@@ -95,9 +95,9 @@ def render(index,days):
                    f'![{len(index)} public non-fork repositories excluding archives, {sum(days.values())} contributions, {sum(n>0 for n in days.values())} active days and a {best}-day best streak](assets/stats.svg)',
                    f'{min(days)} to {max(days)} · [Daily counts](data/contributions.json) · [Primary languages](data/repositories.json)',
                    '## Contributions',
-                   '![Daily contributions by week, Sunday to Saturday. Stronger shading indicates higher counts.](assets/history.svg)'])
+                   '[![Daily contributions by week, Sunday to Saturday. Open for exact daily counts.](assets/history.svg)](data/contributions.json)'])
     md.extend(['## Let’s connect',
-               '[Email me](mailto:shaaunakpitale@gmail.com) · [How this profile works](DESIGN.md)'])
+               '[Email me](mailto:shaaunakpitale@gmail.com) · [How this profile works](DESIGN.md)', '![Spinning vinyl record and animated equalizer](assets/footer.svg)'])
     files['README.md']='\n\n'.join(md)+'\n'
     for key,obj in [('repositories',index),('contributions',days)]:
         files[f'data/{key}.json']=json.dumps(obj,indent=2)+'\n'

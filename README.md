@@ -1,4 +1,4 @@
-![Shaaunak Pitale, mountain ridgeline](assets/signature.svg)
+![Shaaunak Pitale · ML engineering and full stack · Alpine railway at dusk](assets/signature.svg)
 
 **Computer Engineering, Fr. CRCE '28, Mumbai, ML + full-stack**
 
@@ -106,8 +106,10 @@ I’m exploring when an ECG classifier should abstain, how to trace failures acr
 
 ## Contributions
 
-![Daily contributions by week, Sunday to Saturday. Stronger shading indicates higher counts.](assets/history.svg)
+[![Daily contributions by week, Sunday to Saturday. Open for exact daily counts.](assets/history.svg)](data/contributions.json)
 
 ## Let’s connect
 
 [Email me](mailto:shaaunakpitale@gmail.com) · [How this profile works](DESIGN.md)
+
+![Spinning vinyl record and animated equalizer](assets/footer.svg)

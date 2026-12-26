@@ -102,7 +102,7 @@ I’m exploring when an ECG classifier should abstain, how to trace failures acr
 
 ![21 public non-fork repositories excluding archives, 90 contributions, 21 active days and a 3-day best streak](assets/stats.svg)
 
-2025-12-21 to 2026-12-25 · [Daily counts](data/contributions.json) · [Primary languages](data/repositories.json)
+2025-12-21 to 2026-12-26 · [Daily counts](data/contributions.json) · [Primary languages](data/repositories.json)
 
 ## Contributions
 
